@@ -1,16 +1,23 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { useUser } from '@/context/UserContext';
 import { apiFetch, getAuthHeaders } from '@/utils/api';
 
 export default function QuizAnalyticsPage() {
   const { id } = useParams();
+  const router = useRouter();
   const { user } = useUser();
   const [analytics, setAnalytics] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!user) {
+      router.push('/');
+    }
+  }, [user, router]);
 
   useEffect(() => {
     if (!user || user.userRole !== 'teacher') return;
@@ -31,7 +38,7 @@ export default function QuizAnalyticsPage() {
     fetchAnalytics();
   }, [user, id]);
 
-  if (!user) return <div>Please log in first</div>;
+  if (!user) return null;
   if (user.userRole !== 'teacher') return <div>Access denied</div>;
   if (loading) return <div>Loading analytics...</div>;
   if (error) return <div style={{ color: 'red' }}>Error: {error}</div>;

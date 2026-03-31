@@ -14,13 +14,42 @@ function getRoleStorageKey(uid) {
   return `quiz_app_role_${uid}`;
 }
 
-function normalizeUser(firebaseUser, role) {
+function getProfileStorageKey(uid) {
+  return `quiz_app_profile_${uid}`;
+}
+
+function getStoredProfile(uid) {
+  const raw = localStorage.getItem(getProfileStorageKey(uid));
+  if (!raw) return {};
+
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function getAvatarUrl(firebaseUser) {
+  return (
+    firebaseUser.photoURL ||
+    firebaseUser.providerData?.[0]?.photoURL ||
+    firebaseUser.reloadUserInfo?.photoUrl ||
+    ''
+  );
+}
+
+function normalizeUser(firebaseUser, role, storedProfile = {}) {
   return {
     userRole: role,
     userId: firebaseUser.email || firebaseUser.uid,
     uid: firebaseUser.uid,
     email: firebaseUser.email || '',
-    name: firebaseUser.displayName || 'User',
+    name: storedProfile.name || firebaseUser.displayName || 'User',
+    avatarUrl: getAvatarUrl(firebaseUser),
+    gender: storedProfile.gender || '',
+    phone: storedProfile.phone || '',
+    bio: storedProfile.bio || '',
   };
 }
 
@@ -29,7 +58,7 @@ export function UserProvider({ children }) {
   const [authLoading, setAuthLoading] = useState(true);
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (firebaseUser) => {
+    const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
       if (!firebaseUser) {
         setUser(null);
         setAuthLoading(false);
@@ -43,7 +72,15 @@ export function UserProvider({ children }) {
         return;
       }
 
-      setUser(normalizeUser(firebaseUser, savedRole));
+      const storedProfile = getStoredProfile(firebaseUser.uid);
+      try {
+        await firebaseUser.reload();
+      } catch {
+        // Keep current auth payload if reload fails.
+      }
+
+      const latestUser = auth.currentUser || firebaseUser;
+      setUser(normalizeUser(latestUser, savedRole, storedProfile));
       setAuthLoading(false);
     });
 
@@ -58,10 +95,42 @@ export function UserProvider({ children }) {
     const result = await signInWithPopup(auth, googleProvider);
     const firebaseUser = result.user;
 
+    try {
+      await firebaseUser.reload();
+    } catch {
+      // Continue with immediate sign-in payload.
+    }
+
     localStorage.setItem(getRoleStorageKey(firebaseUser.uid), selectedRole);
-    const nextUser = normalizeUser(firebaseUser, selectedRole);
+    const storedProfile = getStoredProfile(firebaseUser.uid);
+    const latestUser = auth.currentUser || firebaseUser;
+    const nextUser = normalizeUser(latestUser, selectedRole, storedProfile);
     setUser(nextUser);
     return nextUser;
+  };
+
+  const updateProfile = (updates) => {
+    if (!user || !user.uid) return;
+
+    const sanitized = {
+      name: (updates.name || '').trim(),
+      gender: updates.gender || '',
+      phone: (updates.phone || '').trim(),
+      bio: (updates.bio || '').trim(),
+    };
+
+    const profileToStore = {
+      name: sanitized.name || user.name || '',
+      gender: sanitized.gender,
+      phone: sanitized.phone,
+      bio: sanitized.bio,
+    };
+
+    localStorage.setItem(getProfileStorageKey(user.uid), JSON.stringify(profileToStore));
+    setUser((prev) => ({
+      ...prev,
+      ...profileToStore,
+    }));
   };
 
   const logout = async () => {
@@ -73,7 +142,7 @@ export function UserProvider({ children }) {
   };
 
   return (
-    <UserContext.Provider value={{ user, authLoading, loginWithGoogle, logout }}>
+    <UserContext.Provider value={{ user, authLoading, loginWithGoogle, logout, updateProfile }}>
       {children}
     </UserContext.Provider>
   );

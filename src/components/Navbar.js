@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useUser } from '@/context/UserContext';
+import { BookOpen } from 'lucide-react';
 
 export default function Navbar() {
   const { user, logout } = useUser();
@@ -16,8 +17,9 @@ export default function Navbar() {
       alignItems: 'center',
     }}>
       <div>
-        <Link href="/" style={{ color: 'white', textDecoration: 'none', fontSize: '1.5rem', fontWeight: 'bold' }}>
-          🎓 Quiz App
+        <Link href="/" style={{ color: 'white', textDecoration: 'none', fontSize: '1.5rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <BookOpen size={28} />
+          Quiz App
         </Link>
       </div>
       <div style={{ display: 'flex', gap: '2rem' }}>

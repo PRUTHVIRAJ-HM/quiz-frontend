@@ -1,9 +1,10 @@
 import "./globals.css";
 import { UserProvider } from "@/context/UserContext";
-import Navbar from "@/components/Navbar";
+import Sidebar from "@/components/Sidebar";
+import TopBar from "@/components/TopBar";
 
 export const metadata = {
-  title: "AI Quiz App",
+  title: "Nuexus - AI Quiz App",
   description: "Test your knowledge with AI-powered quizzes",
 };
 
@@ -12,12 +13,26 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body style={{ margin: 0, padding: 0 }}>
         <UserProvider>
-          <Navbar />
-          <main style={{ maxWidth: 1200, margin: '0 auto', padding: '2rem' }}>
-            {children}
-          </main>
+          <div style={{ display: 'flex', height: '100vh', width: '100%' }}>
+            <Sidebar />
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+              <TopBar />
+              <main
+                style={{
+                  flex: 1,
+                  overflowY: 'auto',
+                  background: 'white',
+                  padding: '2rem',
+                  boxSizing: 'border-box',
+                }}
+              >
+                {children}
+              </main>
+            </div>
+          </div>
         </UserProvider>
       </body>
     </html>
   );
 }
+
