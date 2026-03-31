@@ -89,206 +89,359 @@ export default function LeaderboardPage() {
     return rawId;
   }
 
-  const styles = {
-    header: {
-      marginBottom: '2rem',
-      paddingBottom: '1rem',
-      borderBottom: '1px solid var(--border-color)',
-    },
-    title: {
-      fontSize: '1.75rem',
-      fontWeight: '700',
-      color: 'var(--text-primary)',
-      display: 'flex',
-      alignItems: 'center',
-      gap: '0.75rem',
-    },
-    selectContainer: {
-      marginBottom: '1.5rem',
-      display: 'flex',
-      alignItems: 'center',
-      gap: '1rem',
-    },
-    label: {
-      fontSize: '0.95rem',
-      fontWeight: '600',
-      color: 'var(--text-primary)',
-    },
-    select: {
-      padding: '0.65rem 0.75rem',
-      border: '1px solid var(--border-color)',
-      borderRadius: '6px',
-      fontSize: '0.9rem',
-      fontFamily: 'Bricolage Grotesque, sans-serif',
-      minWidth: '250px',
-      cursor: 'pointer',
-    },
-    table: {
-      width: '100%',
-      borderCollapse: 'collapse',
-    },
-    tableHeader: {
-      background: '#f8fafc',
-      borderBottom: '2px solid var(--border-color)',
-    },
-    th: {
-      padding: '1rem',
-      textAlign: 'left',
-      fontWeight: '600',
-      fontSize: '0.9rem',
-      color: 'var(--text-primary)',
-    },
-    tr: {
-      borderBottom: '1px solid var(--border-color)',
-      transition: 'background 0.2s',
-    },
-    td: {
-      padding: '1rem',
-      fontSize: '0.95rem',
-      color: 'var(--text-primary)',
-    },
-    rank: (position) => ({
-      display: 'flex',
-      alignItems: 'center',
-      gap: '0.5rem',
-      fontWeight: '600',
-      fontSize: '1rem',
-    }),
-    rankBadge: (position) => {
-      const colors = {
-        0: { bg: '#fbbf24', color: '#b45309', icon: 'crown' },
-        1: { bg: '#c7d2fe', color: '#3730a3', icon: 'medal' },
-        2: { bg: '#fed7aa', color: '#92400e', icon: 'medal' },
-      };
-      return colors[position] || { bg: '#e5e7eb', color: '#4b5563', icon: 'star' };
-    },
-    score: {
-      fontWeight: '600',
-      fontSize: '1rem',
-      color: 'var(--accent-blue)',
-    },
-    emptyState: {
-      textAlign: 'center',
-      padding: '2rem',
-      color: 'var(--text-muted)',
-    },
-    loadingState: {
-      textAlign: 'center',
-      padding: '2rem',
-      color: 'var(--text-muted)',
-    },
-    errorState: {
-      background: '#fee2e2',
-      color: '#dc2626',
-      padding: '1rem',
-      borderRadius: '6px',
-      marginBottom: '1.5rem',
-    },
-  };
-
   if (!user) return null;
-  if (loadingQuizzes) return <div style={styles.loadingState}>Loading leaderboard...</div>;
-  if (error) return <div style={styles.errorState}>{error}</div>;
+  if (loadingQuizzes) {
+    return (
+      <div style={{
+        width: '100%',
+        minHeight: '100vh',
+        background: 'linear-gradient(135deg, #FAFAF8 0%, #F5F5EF 100%)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '2rem',
+      }}>
+        <p style={{ fontSize: '1.1rem', fontWeight: '500', color: '#999999' }}>Loading leaderboard...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div style={{
+        maxWidth: '1400px',
+        margin: '0 auto',
+        padding: '2rem',
+        minHeight: '100vh',
+        background: 'linear-gradient(135deg, #FAFAF8 0%, #F5F5EF 100%)',
+      }}>
+        <div style={{
+          background: '#FEE2E2',
+          border: '1px solid #FECACA',
+          color: '#DC2626',
+          padding: '1rem 1.5rem',
+          borderRadius: '8px',
+        }}>
+          ⚠️ {error}
+        </div>
+      </div>
+    );
+  }
+
   if (quizzes.length === 0) {
-    return <div style={styles.emptyState}>No quizzes found for this account yet.</div>;
+    return (
+      <div style={{
+        width: '100%',
+        minHeight: '100vh',
+        background: 'linear-gradient(135deg, #FAFAF8 0%, #F5F5EF 100%)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '2rem',
+      }}>
+        <div style={{ textAlign: 'center', color: '#999999' }}>
+          <Trophy size={56} style={{ marginBottom: '1rem', opacity: 0.5 }} />
+          <p style={{ fontSize: '1.1rem', fontWeight: '500' }}>No quizzes found for your account yet.</p>
+        </div>
+      </div>
+    );
   }
 
   const currentQuiz = quizzes.find(q => q._id === quizId);
 
   return (
-    <div>
-      <div style={styles.header}>
-        <h1 style={styles.title}>
-          <Trophy size={32} color="var(--accent-blue)" />
-          Leaderboard
-        </h1>
-      </div>
-
-      <div style={styles.selectContainer}>
-        <label htmlFor="quiz-select" style={styles.label}>
-          Select Quiz:
-        </label>
-        <select
-          id="quiz-select"
-          value={quizId}
-          onChange={(e) => setQuizId(e.target.value)}
-          style={styles.select}
-        >
-          {quizzes.map((quiz) => (
-            <option key={quiz._id} value={quiz._id}>
-              {quiz.title}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {loadingLeaders ? (
-        <div style={styles.loadingState}>
-          <p>Loading scores...</p>
+    <div style={{
+      width: '100%',
+      minHeight: '100vh',
+      background: 'linear-gradient(135deg, #FAFAF8 0%, #F5F5EF 100%)',
+      padding: '2rem 0',
+    }}>
+      <div style={{
+        maxWidth: '1200px',
+        margin: '0 auto',
+        padding: '0 2rem',
+      }}>
+        {/* Header */}
+        <div style={{
+          marginBottom: '3rem',
+          paddingBottom: '2rem',
+          borderBottom: '1px solid #E8E8E0',
+        }}>
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '1rem',
+            marginBottom: '0.5rem',
+          }}>
+            <Trophy size={40} color='#FDD835' />
+            <h1 style={{
+              fontSize: '2.5rem',
+              fontWeight: '800',
+              color: '#1A1A1A',
+              margin: 0,
+            }}>
+              Leaderboard
+            </h1>
+          </div>
+          <p style={{
+            fontSize: '1.1rem',
+            color: '#999999',
+            margin: 0,
+          }}>
+            See how you rank against your classmates
+          </p>
         </div>
-      ) : leaders.length === 0 ? (
-        <div style={styles.emptyState}>
-          <Trophy size={48} style={{ marginBottom: '1rem', opacity: 0.5 }} />
-          <p>No scores yet for this quiz.</p>
+
+        {/* Quiz Select */}
+        <div style={{
+          marginBottom: '2rem',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '1.25rem',
+          flexWrap: 'wrap',
+        }}>
+          <label htmlFor="quiz-select" style={{
+            fontSize: '1rem',
+            fontWeight: '600',
+            color: '#1A1A1A',
+          }}>
+            📝 Select Quiz:
+          </label>
+          <select
+            id="quiz-select"
+            value={quizId}
+            onChange={(e) => setQuizId(e.target.value)}
+            style={{
+              padding: '0.75rem 1rem',
+              border: '2px solid #E8E8E0',
+              borderRadius: '8px',
+              fontSize: '0.95rem',
+              fontFamily: 'Bricolage Grotesque, sans-serif',
+              minWidth: '280px',
+              cursor: 'pointer',
+              background: 'white',
+              fontWeight: '500',
+              transition: 'all 0.2s',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = '#FDD835';
+              e.currentTarget.style.boxShadow = '0 0 0 3px rgba(253, 216, 53, 0.1)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = '#E8E8E0';
+              e.currentTarget.style.boxShadow = 'none';
+            }}
+          >
+            {quizzes.map((quiz) => (
+              <option key={quiz._id} value={quiz._id}>
+                {quiz.title}
+              </option>
+            ))}
+          </select>
         </div>
-      ) : (
-        <div style={{ overflowX: 'auto' }}>
-          <table style={styles.table}>
-            <thead style={styles.tableHeader}>
-              <tr>
-                <th style={styles.th}>Rank</th>
-                <th style={styles.th}>Student</th>
-                <th style={styles.th}>Score</th>
-                <th style={styles.th}>Time Taken</th>
-              </tr>
-            </thead>
-            <tbody>
-              {leaders.map((leader, i) => {
-                const badgeInfo = styles.rankBadge(i);
-                return (
-                  <tr
-                    key={leader._id || i}
-                    style={{...styles.tr}}
-                    onMouseEnter={(e) => (e.currentTarget.style.background = '#f8fafc')}
-                    onMouseLeave={(e) => (e.currentTarget.style.background = 'white')}
-                  >
-                    <td style={styles.td}>
-                      <div style={styles.rank(i)}>
-                        <span style={{ display: 'flex', alignItems: 'center' }}>
-                          {badgeInfo.icon === 'crown' && <Crown size={20} />}
-                          {badgeInfo.icon === 'medal' && <Medal size={20} />}
-                          {badgeInfo.icon === 'star' && <Star size={20} />}
-                        </span>
-                        #{i + 1}
-                      </div>
-                    </td>
-                    <td style={styles.td}>
-                      <span style={{ fontWeight: '600' }}>
-                        {formatStudentName(leader)}
-                      </span>
-                    </td>
-                    <td style={styles.td}>
-                      <span style={styles.score}>
-                        {leader.score || 0} pts
-                      </span>
-                    </td>
-                    <td style={styles.td}>
-                      {leader.timeTaken ? (
-                        <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                          <Zap size={16} />
-                          {Math.round(leader.timeTaken / 1000)}s
-                        </span>
-                      ) : (
-                        <span style={{ color: 'var(--text-muted)' }}>-</span>
-                      )}
-                    </td>
+
+        {/* Leaderboard Content */}
+        {loadingLeaders ? (
+          <div style={{
+            textAlign: 'center',
+            padding: '3rem 2rem',
+            background: 'white',
+            borderRadius: '16px',
+            border: '1px solid #E8E8E0',
+          }}>
+            <p style={{ fontSize: '1.1rem', fontWeight: '500', color: '#999999' }}>Loading scores...</p>
+          </div>
+        ) : leaders.length === 0 ? (
+          <div style={{
+            textAlign: 'center',
+            padding: '4rem 2rem',
+            background: 'white',
+            borderRadius: '16px',
+            border: '1px solid #E8E8E0',
+          }}>
+            <Trophy size={56} style={{ marginBottom: '1rem', opacity: 0.3, color: '#999999' }} />
+            <h3 style={{ fontSize: '1.25rem', fontWeight: '600', color: '#1A1A1A', marginBottom: '0.5rem' }}>
+              No Scores Yet
+            </h3>
+            <p style={{ fontSize: '1rem', color: '#999999' }}>Be the first to complete this quiz!</p>
+          </div>
+        ) : (
+          <div style={{
+            background: 'white',
+            borderRadius: '16px',
+            border: '1px solid #E8E8E0',
+            overflow: 'hidden',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
+          }}>
+            {/* Top 3 Podium */}
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(3, 1fr)',
+              gap: '1.5rem',
+              padding: '2rem',
+              background: 'linear-gradient(135deg, #FDD835 0%, #10b981 50%, #EC407A 100%)',
+              borderBottom: '1px solid #E8E8E0',
+              opacity: 0,
+              pointerEvents: 'none',
+              maxHeight: 0,
+            }}>
+              {/* This will be replaced with actual logic if needed */}
+            </div>
+
+            {/* Leaderboard Table */}
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{
+                width: '100%',
+                borderCollapse: 'collapse',
+              }}>
+                <thead>
+                  <tr style={{
+                    background: '#F5F5EF',
+                    borderBottom: '2px solid #E8E8E0',
+                  }}>
+                    <th style={{
+                      padding: '1.5rem',
+                      textAlign: 'left',
+                      fontWeight: '700',
+                      fontSize: '0.9rem',
+                      color: '#1A1A1A',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.05em',
+                    }}>
+                      Rank
+                    </th>
+                    <th style={{
+                      padding: '1.5rem',
+                      textAlign: 'left',
+                      fontWeight: '700',
+                      fontSize: '0.9rem',
+                      color: '#1A1A1A',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.05em',
+                    }}>
+                      Student
+                    </th>
+                    <th style={{
+                      padding: '1.5rem',
+                      textAlign: 'center',
+                      fontWeight: '700',
+                      fontSize: '0.9rem',
+                      color: '#1A1A1A',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.05em',
+                    }}>
+                      Score
+                    </th>
+                    <th style={{
+                      padding: '1.5rem',
+                      textAlign: 'center',
+                      fontWeight: '700',
+                      fontSize: '0.9rem',
+                      color: '#1A1A1A',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.05em',
+                    }}>
+                      Time
+                    </th>
                   </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      )}
+                </thead>
+                <tbody>
+                  {leaders.map((leader, i) => {
+                    const getRankColor = (position) => {
+                      if (position === 0) return { bg: '#FFFBF0', accent: '#FDD835' };
+                      if (position === 1) return { bg: '#ECFDF3', accent: '#10b981' };
+                      if (position === 2) return { bg: '#FCE7F3', accent: '#EC407A' };
+                      return { bg: 'white', accent: '#2196F3' };
+                    };
+
+                    const colors = getRankColor(i);
+
+                    const getRankIcon = (position) => {
+                      if (position === 0) return '👑';
+                      if (position === 1) return '🥈';
+                      if (position === 2) return '🥉';
+                      return `#${position + 1}`;
+                    };
+
+                    return (
+                      <tr
+                        key={leader._id || i}
+                        style={{
+                          background: colors.bg,
+                          borderBottom: '1px solid #E8E8E0',
+                          transition: 'all 0.2s',
+                          fontSize: '1rem',
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.background = colors.accent + '15';
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.background = colors.bg;
+                        }}
+                      >
+                        <td style={{
+                          padding: '1.5rem',
+                          fontWeight: '700',
+                          fontSize: '1.15rem',
+                          color: colors.accent,
+                        }}>
+                          <div style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '0.75rem',
+                          }}>
+                            <span>{getRankIcon(i)}</span>
+                            <span>{i + 1}</span>
+                          </div>
+                        </td>
+                        <td style={{
+                          padding: '1.5rem',
+                          fontWeight: '600',
+                          color: '#1A1A1A',
+                        }}>
+                          {formatStudentName(leader)}
+                        </td>
+                        <td style={{
+                          padding: '1.5rem',
+                          fontWeight: '700',
+                          fontSize: '1.1rem',
+                          color: colors.accent,
+                          textAlign: 'center',
+                        }}>
+                          {leader.score || 0} pts
+                        </td>
+                        <td style={{
+                          padding: '1.5rem',
+                          textAlign: 'center',
+                          color: '#999999',
+                          fontWeight: '500',
+                        }}>
+                          {leader.timeTaken ? (
+                            <span style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '0.4rem',
+                              background: '#F5F5EF',
+                              padding: '0.35rem 0.75rem',
+                              borderRadius: '99px',
+                              fontSize: '0.9rem',
+                            }}>
+                              ⏱️ {Math.round(leader.timeTaken / 1000)}s
+                            </span>
+                          ) : (
+                            <span>-</span>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
+

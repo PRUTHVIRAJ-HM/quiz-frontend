@@ -4,14 +4,14 @@ import Sidebar from "@/components/Sidebar";
 import TopBar from "@/components/TopBar";
 
 export const metadata = {
-  title: "Nuexus - AI Quiz App",
+  title: "AI Quiz App",
   description: "Test your knowledge with AI-powered quizzes",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body style={{ margin: 0, padding: 0 }}>
+      <body style={{ margin: 0, padding: 0, background: '#FAFAF8' }}>
         <UserProvider>
           <div style={{ display: 'flex', height: '100vh', width: '100%' }}>
             <Sidebar />
@@ -21,8 +21,8 @@ export default function RootLayout({ children }) {
                 style={{
                   flex: 1,
                   overflowY: 'auto',
-                  background: 'white',
-                  padding: '2rem',
+                  background: '#FAFAF8',
+                  padding: 0,
                   boxSizing: 'border-box',
                 }}
               >
@@ -35,4 +35,5 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
+
 

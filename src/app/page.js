@@ -2,221 +2,267 @@
 
 import Link from 'next/link';
 import { useUser } from '@/context/UserContext';
-import { BookOpen, BarChart3, Users, Zap } from 'lucide-react';
+import { BookOpen, BarChart3, Users, Zap, ArrowRight, Trophy, Sparkles } from 'lucide-react';
 import StudentAnalyticsPanel from '@/components/StudentAnalyticsPanel';
 
 export default function HomePage() {
   const { user } = useUser();
   const displayName = user?.name?.trim() || user?.userId || 'User';
 
-  const styles = {
-    container: {
-      maxWidth: '1400px',
-      margin: '0 auto',
-      width: '100%',
-    },
-    header: {
-      marginBottom: '3rem',
-      paddingBottom: '2rem',
-      borderBottom: '1px solid var(--border-color)',
-    },
-    welcome: {
-      fontSize: '2rem',
-      fontWeight: '700',
-      color: 'var(--text-primary)',
-      marginBottom: '0.5rem',
-    },
-    subtitle: {
-      fontSize: '1rem',
-      color: 'var(--text-muted)',
-      marginBottom: '1.5rem',
-    },
-    dashboardSection: {
-      marginBottom: '3rem',
-    },
-    sectionTitle: {
-      fontSize: '1.3rem',
-      fontWeight: '600',
-      color: 'var(--text-primary)',
-      marginBottom: '2rem',
-    },
-    cardGrid: {
-      display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-      gap: '2rem',
-      marginBottom: '2rem',
-    },
-    card: {
-      background: 'white',
-      border: '1px solid var(--border-color)',
-      borderRadius: '8px',
-      padding: '2rem',
-      transition: 'all 0.3s',
-      boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
-    },
-    cardIcon: {
-      width: '56px',
-      height: '56px',
-      background: '#dbeafe',
-      borderRadius: '8px',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      marginBottom: '1rem',
-      fontSize: '1.5rem',
-    },
-    cardTitle: {
-      fontSize: '1.15rem',
-      fontWeight: '600',
-      color: 'var(--text-primary)',
-      marginBottom: '0.75rem',
-    },
-    cardDescription: {
-      fontSize: '0.9rem',
-      color: 'var(--text-muted)',
-      marginBottom: '1.5rem',
-      lineHeight: '1.5',
-    },
-    button: {
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: '0.5rem',
-      padding: '0.75rem 1.5rem',
-      background: 'var(--btn-primary)',
-      color: 'white',
-      border: 'none',
-      borderRadius: '6px',
-      cursor: 'pointer',
-      fontWeight: '600',
-      fontSize: '0.95rem',
-      transition: 'all 0.2s',
-      textDecoration: 'none',
-      fontFamily: 'Bricolage Grotesque, sans-serif',
-    },
-    loginPrompt: {
-      textAlign: 'center',
-      padding: '4rem 2rem',
-      background: 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)',
-      borderRadius: '12px',
-      marginBottom: '3rem',
-      border: '1px solid var(--border-color)',
-    },
-    loginTitle: {
-      fontSize: '1.75rem',
-      fontWeight: '700',
-      color: 'var(--text-primary)',
-      marginBottom: '1rem',
-    },
-    loginDescription: {
-      fontSize: '1rem',
-      color: 'var(--text-muted)',
-      marginBottom: '2rem',
-      maxWidth: '500px',
-      margin: '0 auto 2rem',
-    },
-  };
-
   if (!user) {
     return (
-      <div style={styles.container}>
-        <div style={styles.header}>
-          <h1 style={{ fontSize: '2.5rem', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '1rem' }}>
-            Welcome to Nuexus
+      <div style={{
+        width: '100%',
+        background: 'linear-gradient(135deg, #FAFAF8 0%, #F5F5EF 100%)',
+        minHeight: '100vh',
+        padding: '2rem 0',
+      }}>
+        {/* Hero Section */}
+        <div style={{
+          maxWidth: '1400px',
+          margin: '0 auto',
+          padding: '3rem 2rem',
+          textAlign: 'center',
+          marginBottom: '3rem',
+        }}>
+          <div style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            background: '#1A1A1A',
+            color: '#FAFAF8',
+            padding: '0.5rem 1.2rem',
+            borderRadius: '99px',
+            marginBottom: '1.5rem',
+          }}>
+            <Sparkles size={18} color='#FDD835' />
+            <span style={{ fontSize: '0.95rem', fontWeight: '800', letterSpacing: '-0.3px' }}>AI Quiz</span>
+          </div>
+          
+          <h1 style={{
+            fontSize: '3.5rem',
+            fontWeight: '800',
+            color: '#1A1A1A',
+            marginBottom: '1rem',
+            lineHeight: '1.1',
+          }}>
+            Learn Smarter with AI
           </h1>
-          <p style={{ fontSize: '1.1rem', color: 'var(--text-muted)', lineHeight: '1.6' }}>
-            An intelligent learning platform powered by AI
+          
+          <p style={{
+            fontSize: '1.25rem',
+            color: '#666666',
+            marginBottom: '2rem',
+            lineHeight: '1.6',
+            maxWidth: '600px',
+            margin: '0 auto 2rem',
+          }}>
+            Interactive quizzes, real-time analytics, and competitive learning powered by artificial intelligence.
           </p>
-        </div>
 
-        <div style={styles.loginPrompt}>
-          <h2 style={styles.loginTitle}>Get Started Today</h2>
-          <p style={styles.loginDescription}>
-            Sign in to access your personalized quizzes and track your progress
-          </p>
-          <Link href="/login" style={{ textDecoration: 'none', display: 'inline-block' }}>
+          <Link href="/login" style={{ textDecoration: 'none', display: 'inline-block' }} >
             <button
-              style={styles.button}
-              onMouseEnter={(e) => (e.target.style.background = '#0e172a')}
-              onMouseLeave={(e) => (e.target.style.background = 'var(--btn-primary)')}
+              style={{
+                background: '#FDD835',
+                color: '#1A1A1A',
+                border: 'none',
+                padding: '1rem 2rem',
+                borderRadius: '99px',
+                fontSize: '1.1rem',
+                fontWeight: '700',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.75rem',
+                transition: 'all 0.2s',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = '#F5C518';
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.boxShadow = '0 8px 24px rgba(253, 216, 53, 0.3)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = '#FDD835';
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = 'none';
+              }}
             >
-              <span>Sign In to Continue</span>
+              <span>Get Started →</span>
             </button>
           </Link>
         </div>
 
-        <div style={styles.dashboardSection}>
-          <h2 style={styles.sectionTitle}>Features</h2>
-          <div style={styles.cardGrid}>
-            <div
-              style={styles.card}
+        {/* Features Grid */}
+        <div style={{
+          maxWidth: '1400px',
+          margin: '0 auto',
+          padding: '0 2rem',
+          marginBottom: '4rem',
+        }}>
+          <h2 style={{
+            fontSize: '1.75rem',
+            fontWeight: '700',
+            color: '#1A1A1A',
+            marginBottom: '2rem',
+            textAlign: 'center',
+          }}>
+            Why Choose AI Quiz?
+          </h2>
+          
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gap: '2rem',
+          }}>
+            {/* Feature 1 */}
+            <div style={{
+              background: 'white',
+              borderRadius: '16px',
+              padding: '2rem',
+              border: '1px solid #E8E8E0',
+              transition: 'all 0.2s',
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
+            }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+                e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.12)';
+                e.currentTarget.style.transform = 'translateY(-4px)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.boxShadow = 'none';
+                e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.08)';
+                e.currentTarget.style.transform = 'translateY(0)';
               }}
             >
-              <div style={{ ...styles.cardIcon, background: '#dbeafe' }}>
-                <BookOpen size={24} color="#0284c7" />
+              <div style={{
+                width: '56px',
+                height: '56px',
+                background: '#FDD835',
+                borderRadius: '12px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginBottom: '1rem',
+              }}>
+                <Sparkles size={28} color='#1A1A1A' />
               </div>
-              <h3 style={styles.cardTitle}>Interactive Quizzes</h3>
-              <p style={styles.cardDescription}>
-                Take engaging quizzes designed by your teachers
+              <h3 style={{ fontSize: '1.15rem', fontWeight: '600', color: '#1A1A1A', marginBottom: '0.75rem' }}>
+                AI-Powered Questions
+              </h3>
+              <p style={{ fontSize: '0.95rem', color: '#999999', lineHeight: '1.5' }}>
+                Unique questions generated by advanced AI to enhance learning and prevent cheating
               </p>
             </div>
 
-            <div
-              style={styles.card}
+            {/* Feature 2 */}
+            <div style={{
+              background: 'white',
+              borderRadius: '16px',
+              padding: '2rem',
+              border: '1px solid #E8E8E0',
+              transition: 'all 0.2s',
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
+            }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+                e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.12)';
+                e.currentTarget.style.transform = 'translateY(-4px)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.boxShadow = 'none';
+                e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.08)';
+                e.currentTarget.style.transform = 'translateY(0)';
               }}
             >
-              <div style={{ ...styles.cardIcon, background: '#dcfce7' }}>
-                <Zap size={24} color="#22c55e" />
+              <div style={{
+                width: '56px',
+                height: '56px',
+                background: '#10b981',
+                borderRadius: '12px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginBottom: '1rem',
+              }}>
+                <BarChart3 size={28} color='white' />
               </div>
-              <h3 style={styles.cardTitle}>AI-Generated Questions</h3>
-              <p style={styles.cardDescription}>
-                Get unique questions generated by advanced AI
+              <h3 style={{ fontSize: '1.15rem', fontWeight: '600', color: '#1A1A1A', marginBottom: '0.75rem' }}>
+                Real-Time Analytics
+              </h3>
+              <p style={{ fontSize: '0.95rem', color: '#999999', lineHeight: '1.5' }}>
+                Comprehensive dashboards showing performance metrics and progress tracking
               </p>
             </div>
 
-            <div
-              style={styles.card}
+            {/* Feature 3 */}
+            <div style={{
+              background: 'white',
+              borderRadius: '16px',
+              padding: '2rem',
+              border: '1px solid #E8E8E0',
+              transition: 'all 0.2s',
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
+            }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+                e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.12)';
+                e.currentTarget.style.transform = 'translateY(-4px)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.boxShadow = 'none';
+                e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.08)';
+                e.currentTarget.style.transform = 'translateY(0)';
               }}
             >
-              <div style={{ ...styles.cardIcon, background: '#fed7aa' }}>
-                <BarChart3 size={24} color="#ea580c" />
+              <div style={{
+                width: '56px',
+                height: '56px',
+                background: '#EC407A',
+                borderRadius: '12px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginBottom: '1rem',
+              }}>
+                <Trophy size={28} color='white' />
               </div>
-              <h3 style={styles.cardTitle}>Track Progress</h3>
-              <p style={styles.cardDescription}>
-                Monitor your performance over time
+              <h3 style={{ fontSize: '1.15rem', fontWeight: '600', color: '#1A1A1A', marginBottom: '0.75rem' }}>
+                Leaderboards
+              </h3>
+              <p style={{ fontSize: '0.95rem', color: '#999999', lineHeight: '1.5' }}>
+                Compete with classmates and stay motivated with live rankings and achievements
               </p>
             </div>
 
-            <div
-              style={styles.card}
+            {/* Feature 4 */}
+            <div style={{
+              background: 'white',
+              borderRadius: '16px',
+              padding: '2rem',
+              border: '1px solid #E8E8E0',
+              transition: 'all 0.2s',
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
+            }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+                e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.12)';
+                e.currentTarget.style.transform = 'translateY(-4px)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.boxShadow = 'none';
+                e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.08)';
+                e.currentTarget.style.transform = 'translateY(0)';
               }}
             >
-              <div style={{ ...styles.cardIcon, background: '#fee2e2' }}>
-                <Users size={24} color="#dc2626" />
+              <div style={{
+                width: '56px',
+                height: '56px',
+                background: '#2196F3',
+                borderRadius: '12px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginBottom: '1rem',
+              }}>
+                <Users size={28} color='white' />
               </div>
-              <h3 style={styles.cardTitle}>Leaderboard</h3>
-              <p style={styles.cardDescription}>
-                Compete with your classmates
+              <h3 style={{ fontSize: '1.15rem', fontWeight: '600', color: '#1A1A1A', marginBottom: '0.75rem' }}>
+                For Teachers
+              </h3>
+              <p style={{ fontSize: '0.95rem', color: '#999999', lineHeight: '1.5' }}>
+                Teacher dashboard to manage quizzes, monitor student progress, and generate reports
               </p>
             </div>
           </div>
@@ -226,76 +272,277 @@ export default function HomePage() {
   }
 
   const studentDashboard = user.userRole === 'student' ? (
-    <div style={styles.container}>
-      <div style={styles.header}>
-        <h1 style={styles.welcome}>Welcome back, {displayName}!</h1>
-        <p style={styles.subtitle}>Ready to take some quizzes?</p>
-      </div>
+    <div style={{
+      width: '100%',
+      background: 'linear-gradient(135deg, #FAFAF8 0%, #F5F5EF 100%)',
+      minHeight: '100vh',
+      padding: '2rem 0',
+    }}>
+      <div style={{
+        maxWidth: '1400px',
+        margin: '0 auto',
+        padding: '0 2rem',
+      }}>
+        {/* Welcome Section */}
+        <div style={{
+          marginBottom: '3rem',
+          paddingBottom: '2rem',
+          borderBottom: '1px solid #E8E8E0',
+        }}>
+          <h1 style={{
+            fontSize: '2.5rem',
+            fontWeight: '800',
+            color: '#1A1A1A',
+            marginBottom: '0.5rem',
+          }}>
+            Welcome back, {displayName}! 🎓
+          </h1>
+          <p style={{
+            fontSize: '1.1rem',
+            color: '#999999',
+            lineHeight: '1.6',
+          }}>
+            Ready to challenge yourself? Let's keep learning!
+          </p>
+        </div>
 
-      <StudentAnalyticsPanel user={user} />
-
-      <div style={styles.dashboardSection}>
-        <h2 style={styles.sectionTitle}>Quick Actions</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem' }}>
+        {/* Quick Actions */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+          gap: '1.5rem',
+          marginBottom: '3rem',
+        }}>
           <Link href="/quizzes" style={{ textDecoration: 'none' }}>
-            <button
-              style={{
-                ...styles.button,
-                width: '100%',
-                justifyContent: 'center',
-                padding: '1.25rem 1.5rem',
-                fontSize: '1rem',
+            <button style={{
+              width: '100%',
+              padding: '1.5rem',
+              background: '#FDD835',
+              color: '#1A1A1A',
+              border: 'none',
+              borderRadius: '12px',
+              fontSize: '1rem',
+              fontWeight: '700',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.75rem',
+              transition: 'all 0.2s',
+            }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = '#F5C518';
+                e.currentTarget.style.transform = 'translateY(-2px)';
               }}
-              onMouseEnter={(e) => (e.target.style.background = '#0e172a')}
-              onMouseLeave={(e) => (e.target.style.background = 'var(--btn-primary)')}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = '#FDD835';
+                e.currentTarget.style.transform = 'translateY(0)';
+              }}
             >
               <BookOpen size={20} />
-              Take a Quiz
+              <span>Take a Quiz</span>
             </button>
           </Link>
+
           <Link href="/leaderboard" style={{ textDecoration: 'none' }}>
-            <button
-              style={{
-                ...styles.button,
-                width: '100%',
-                justifyContent: 'center',
-                padding: '1.25rem 1.5rem',
-                fontSize: '1rem',
+            <button style={{
+              width: '100%',
+              padding: '1.5rem',
+              background: '#EC407A',
+              color: 'white',
+              border: 'none',
+              borderRadius: '12px',
+              fontSize: '1rem',
+              fontWeight: '700',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.75rem',
+              transition: 'all 0.2s',
+            }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.opacity = '0.9';
               }}
-              onMouseEnter={(e) => (e.target.style.background = '#0e172a')}
-              onMouseLeave={(e) => (e.target.style.background = 'var(--btn-primary)')}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.opacity = '1';
+              }}
             >
-              <Users size={20} />
-              View Leaderboard
+              <Trophy size={20} />
+              <span>Leaderboard</span>
+            </button>
+          </Link>
+
+          <Link href="/" style={{ textDecoration: 'none' }}>
+            <button style={{
+              width: '100%',
+              padding: '1.5rem',
+              background: '#10b981',
+              color: 'white',
+              border: 'none',
+              borderRadius: '12px',
+              fontSize: '1rem',
+              fontWeight: '700',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.75rem',
+              transition: 'all 0.2s',
+            }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.opacity = '0.9';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.opacity = '1';
+              }}
+            >
+              <BarChart3 size={20} />
+              <span>View Stats</span>
             </button>
           </Link>
         </div>
+
+        {/* Analytics Section */}
+        <StudentAnalyticsPanel user={user} />
       </div>
     </div>
   ) : (
-    <div style={styles.container}>
-      <div style={styles.header}>
-        <h1 style={styles.welcome}>Welcome back, {displayName}!</h1>
-        <p style={styles.subtitle}>Manage your quizzes and track student progress</p>
-      </div>
+    <div style={{
+      width: '100%',
+      background: 'linear-gradient(135deg, #FAFAF8 0%, #F5F5EF 100%)',
+      minHeight: '100vh',
+      padding: '2rem 0',
+    }}>
+      <div style={{
+        maxWidth: '1400px',
+        margin: '0 auto',
+        padding: '0 2rem',
+      }}>
+        {/* Welcome Section */}
+        <div style={{
+          marginBottom: '3rem',
+          paddingBottom: '2rem',
+          borderBottom: '1px solid #E8E8E0',
+        }}>
+          <h1 style={{
+            fontSize: '2.5rem',
+            fontWeight: '800',
+            color: '#1A1A1A',
+            marginBottom: '0.5rem',
+          }}>
+            Welcome back, {displayName}! 👨‍🏫
+          </h1>
+          <p style={{
+            fontSize: '1.1rem',
+            color: '#999999',
+            lineHeight: '1.6',
+          }}>
+            Manage your quizzes and track student progress
+          </p>
+        </div>
 
-      <div style={styles.dashboardSection}>
-        <h2 style={styles.sectionTitle}>Quick Actions</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem' }}>
+        {/* Quick Actions */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+          gap: '1.5rem',
+          marginBottom: '3rem',
+        }}>
           <Link href="/teacher" style={{ textDecoration: 'none' }}>
-            <button
-              style={{
-                ...styles.button,
-                width: '100%',
-                justifyContent: 'center',
-                padding: '1.25rem 1.5rem',
-                fontSize: '1rem',
+            <button style={{
+              width: '100%',
+              padding: '1.5rem',
+              background: '#FDD835',
+              color: '#1A1A1A',
+              border: 'none',
+              borderRadius: '12px',
+              fontSize: '1rem',
+              fontWeight: '700',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.75rem',
+              transition: 'all 0.2s',
+            }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = '#F5C518';
+                e.currentTarget.style.transform = 'translateY(-2px)';
               }}
-              onMouseEnter={(e) => (e.target.style.background = '#0e172a')}
-              onMouseLeave={(e) => (e.target.style.background = 'var(--btn-primary)')}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = '#FDD835';
+                e.currentTarget.style.transform = 'translateY(0)';
+              }}
+            >
+              <BarChart3 size={20} />
+              <span>Dashboard</span>
+            </button>
+          </Link>
+
+          <Link href="/teacher/quiz" style={{ textDecoration: 'none' }}>
+            <button style={{
+              width: '100%',
+              padding: '1.5rem',
+              background: '#10b981',
+              color: 'white',
+              border: 'none',
+              borderRadius: '12px',
+              fontSize: '1rem',
+              fontWeight: '700',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.75rem',
+              transition: 'all 0.2s',
+            }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.opacity = '0.9';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.opacity = '1';
+              }}
             >
               <BookOpen size={20} />
-              Go to Dashboard
+              <span>Manage Quizzes</span>
+            </button>
+          </Link>
+
+          <Link href="/teacher" style={{ textDecoration: 'none' }}>
+            <button style={{
+              width: '100%',
+              padding: '1.5rem',
+              background: '#2196F3',
+              color: 'white',
+              border: 'none',
+              borderRadius: '12px',
+              fontSize: '1rem',
+              fontWeight: '700',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.75rem',
+              transition: 'all 0.2s',
+            }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.opacity = '0.9';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.opacity = '1';
+              }}
+            >
+              <Users size={20} />
+              <span>View Analytics</span>
             </button>
           </Link>
         </div>
@@ -305,3 +552,4 @@ export default function HomePage() {
 
   return studentDashboard;
 }
+

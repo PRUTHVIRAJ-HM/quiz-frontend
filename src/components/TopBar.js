@@ -8,12 +8,7 @@ export default function TopBar() {
   const { user, logout, updateProfile } = useUser();
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [avatarLoadFailed, setAvatarLoadFailed] = useState(false);
-  const [formState, setFormState] = useState({
-    name: '',
-    gender: '',
-    phone: '',
-    bio: '',
-  });
+  const [formState, setFormState] = useState({ name: '', gender: '', phone: '', bio: '' });
   const menuRef = useRef(null);
 
   useEffect(() => {
@@ -28,13 +23,9 @@ export default function TopBar() {
   }, [user]);
 
   useEffect(() => {
-    function onDocumentClick(event) {
-      if (!menuRef.current) return;
-      if (!menuRef.current.contains(event.target)) {
-        setIsProfileOpen(false);
-      }
+    function onDocumentClick(e) {
+      if (menuRef.current && !menuRef.current.contains(e.target)) setIsProfileOpen(false);
     }
-
     document.addEventListener('mousedown', onDocumentClick);
     return () => document.removeEventListener('mousedown', onDocumentClick);
   }, []);
@@ -55,241 +46,362 @@ export default function TopBar() {
     return 'User';
   }
 
-  const styles = {
-    topBar: {
-      padding: '1rem 1.5rem',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'flex-end',
-      borderBottom: '1px solid var(--border-color)',
-      background: 'white',
-      minHeight: '72px',
-    },
-    userSection: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: '1rem',
-    },
-    userInfo: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: '0.75rem',
-      cursor: 'pointer',
-    },
-    profileMenuContainer: {
-      position: 'relative',
-    },
-    avatar: {
-      width: '40px',
-      height: '40px',
-      borderRadius: '50%',
-      background: 'var(--accent-blue)',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      color: 'white',
-      fontWeight: '600',
-      fontSize: '1rem',
-      overflow: 'hidden',
-      flexShrink: 0,
-    },
-    avatarImage: {
-      width: '100%',
-      height: '100%',
-      objectFit: 'cover',
-    },
-    profileButton: {
-      border: 'none',
-      background: 'transparent',
-      display: 'flex',
-      alignItems: 'center',
-      gap: '0.75rem',
-      cursor: 'pointer',
-      padding: '0.3rem 0.4rem',
-      borderRadius: '10px',
-    },
-    profilePanel: {
-      position: 'absolute',
-      right: 0,
-      top: '54px',
-      width: '320px',
-      background: 'white',
-      border: '1px solid var(--border-color)',
-      borderRadius: '12px',
-      boxShadow: '0 14px 30px rgba(15, 23, 42, 0.12)',
-      zIndex: 40,
-      overflow: 'hidden',
-    },
-    panelHeader: {
-      padding: '1rem',
-      borderBottom: '1px solid var(--border-color)',
-      background: '#f8fafc',
-    },
-    roleBadge: {
-      display: 'inline-flex',
-      alignItems: 'center',
-      gap: '0.35rem',
-      marginTop: '0.5rem',
-      fontSize: '0.78rem',
-      fontWeight: '600',
-      color: 'var(--accent-blue)',
-      background: '#eff6ff',
-      border: '1px solid #bfdbfe',
-      borderRadius: '9999px',
-      padding: '0.2rem 0.55rem',
-    },
-    panelBody: {
-      padding: '1rem',
-      display: 'grid',
-      gap: '0.85rem',
-    },
-    fieldLabel: {
-      fontSize: '0.8rem',
-      color: 'var(--text-muted)',
-      marginBottom: '0.25rem',
-      display: 'block',
-    },
-    fieldWrap: {
-      display: 'grid',
-      gap: '0.25rem',
-    },
-    input: {
-      width: '100%',
-      border: '1px solid var(--border-color)',
-      borderRadius: '8px',
-      padding: '0.6rem 0.7rem',
-      fontSize: '0.9rem',
-      outline: 'none',
-      boxSizing: 'border-box',
-      fontFamily: 'Bricolage Grotesque, sans-serif',
-      color: 'var(--text-primary)',
-      background: 'white',
-    },
-    textarea: {
-      width: '100%',
-      border: '1px solid var(--border-color)',
-      borderRadius: '8px',
-      padding: '0.6rem 0.7rem',
-      fontSize: '0.9rem',
-      outline: 'none',
-      boxSizing: 'border-box',
-      fontFamily: 'Bricolage Grotesque, sans-serif',
-      color: 'var(--text-primary)',
-      background: 'white',
-      minHeight: '70px',
-      resize: 'vertical',
-    },
-    panelActions: {
-      display: 'flex',
-      justifyContent: 'flex-end',
-      gap: '0.5rem',
-      marginTop: '0.25rem',
-    },
-    actionBtn: {
-      border: '1px solid var(--border-color)',
-      background: 'white',
-      borderRadius: '8px',
-      padding: '0.5rem 0.75rem',
-      fontSize: '0.85rem',
-      fontWeight: '600',
-      color: 'var(--text-primary)',
-      cursor: 'pointer',
-      display: 'inline-flex',
-      alignItems: 'center',
-      gap: '0.35rem',
-      fontFamily: 'Bricolage Grotesque, sans-serif',
-    },
-    saveBtn: {
-      border: '1px solid var(--btn-primary)',
-      background: 'var(--btn-primary)',
-      color: 'white',
-    },
-    userDetails: {
-      display: 'flex',
-      flexDirection: 'column',
-      fontSize: '0.85rem',
-    },
-    userName: {
-      fontWeight: '600',
-      color: 'var(--text-primary)',
-    },
-    userEmail: {
-      color: 'var(--text-muted)',
-      fontSize: '0.8rem',
-    },
-    iconButton: {
-      border: 'none',
-      background: 'none',
-      cursor: 'pointer',
-      color: 'var(--text-muted)',
-      padding: '0.5rem',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-  };
-
   if (!user) return null;
 
   return (
-    <div style={styles.topBar}>
-      <div style={styles.userSection}>
-        <div style={styles.profileMenuContainer} ref={menuRef}>
+    <>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@10..48,100;10..48,200;10..48,300;10..48,400;10..48,500;10..48,600;10..48,700;10..48,800&display=swap');
+
+        .topbar {
+          padding: 0.75rem 1.5rem;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          border-bottom: 2px solid #E8E8E0;
+          background: #F5F5EF;
+          min-height: 68px;
+          font-family: 'Bricolage Grotesque', sans-serif;
+          gap: 0.75rem;
+        }
+
+        /* Profile trigger button */
+        .topbar-profile-btn {
+          background: #fff;
+          border: 2px solid #E8E8E0;
+          border-radius: 999px;
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+          padding: 0.35rem 0.75rem 0.35rem 0.35rem;
+          cursor: pointer;
+          transition: border-color 0.15s, background 0.15s;
+          font-family: 'Bricolage Grotesque', sans-serif;
+        }
+
+        .topbar-profile-btn:hover {
+          border-color: #1A1A1A;
+          background: #FAFAFA;
+        }
+
+        .topbar-avatar {
+          width: 34px;
+          height: 34px;
+          border-radius: 50%;
+          background: #F5C518;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 0.85rem;
+          font-weight: 800;
+          color: #1A1A1A;
+          flex-shrink: 0;
+          overflow: hidden;
+        }
+
+        .topbar-avatar img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .topbar-user-name {
+          font-size: 0.85rem;
+          font-weight: 700;
+          color: #1A1A1A;
+          white-space: nowrap;
+        }
+
+        .topbar-chevron {
+          color: #999;
+          transition: transform 0.2s;
+        }
+
+        .topbar-chevron.open {
+          transform: rotate(180deg);
+        }
+
+        /* Logout button */
+        .topbar-logout-btn {
+          background: #1A1A1A;
+          border: none;
+          border-radius: 999px;
+          width: 36px;
+          height: 36px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          color: #F5F5EF;
+          flex-shrink: 0;
+          transition: background 0.15s, transform 0.1s;
+        }
+
+        .topbar-logout-btn:hover {
+          background: #F5C518;
+          color: #1A1A1A;
+          transform: scale(1.08);
+        }
+
+        /* Dropdown panel */
+        .topbar-profile-wrap {
+          position: relative;
+        }
+
+        .topbar-panel {
+          position: absolute;
+          right: 0;
+          top: calc(100% + 10px);
+          width: 320px;
+          background: #F5F5EF;
+          border: 2px solid #E8E8E0;
+          border-radius: 20px;
+          box-shadow: 0 16px 40px rgba(0,0,0,0.10);
+          z-index: 50;
+          overflow: hidden;
+          animation: topbar-drop 0.18s ease;
+        }
+
+        @keyframes topbar-drop {
+          from { opacity: 0; transform: translateY(-6px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .topbar-panel-header {
+          padding: 1.1rem 1.25rem 1rem;
+          border-bottom: 2px solid #E8E8E0;
+          background: #fff;
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+        }
+
+        .topbar-panel-avatar {
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          background: #F5C518;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1rem;
+          font-weight: 800;
+          color: #1A1A1A;
+          flex-shrink: 0;
+          overflow: hidden;
+        }
+
+        .topbar-panel-avatar img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .topbar-panel-name {
+          font-size: 0.9rem;
+          font-weight: 800;
+          color: #1A1A1A;
+        }
+
+        .topbar-panel-email {
+          font-size: 0.75rem;
+          color: #999;
+          font-weight: 600;
+        }
+
+        .topbar-role-badge {
+          display: inline-flex;
+          align-items: center;
+          margin-top: 0.3rem;
+          background: #1A1A1A;
+          color: #F5C518;
+          font-size: 0.68rem;
+          font-weight: 800;
+          padding: 0.18rem 0.6rem;
+          border-radius: 999px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+        }
+
+        /* Form body */
+        .topbar-form {
+          padding: 1rem 1.25rem 1.25rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.85rem;
+        }
+
+        .topbar-field {
+          display: flex;
+          flex-direction: column;
+          gap: 0.3rem;
+        }
+
+        .topbar-label {
+          font-size: 0.72rem;
+          font-weight: 800;
+          color: #999;
+          text-transform: uppercase;
+          letter-spacing: 0.07em;
+        }
+
+        .topbar-input-wrap {
+          position: relative;
+        }
+
+        .topbar-input-icon {
+          position: absolute;
+          left: 10px;
+          top: 50%;
+          transform: translateY(-50%);
+          color: #bbb;
+          display: flex;
+          pointer-events: none;
+        }
+
+        .topbar-input-icon-top {
+          position: absolute;
+          left: 10px;
+          top: 12px;
+          color: #bbb;
+          display: flex;
+          pointer-events: none;
+        }
+
+        .topbar-input, .topbar-select, .topbar-textarea {
+          width: 100%;
+          border: 2px solid #E8E8E0;
+          border-radius: 12px;
+          padding: 0.55rem 0.75rem 0.55rem 2rem;
+          font-size: 0.875rem;
+          font-family: 'Bricolage Grotesque', sans-serif;
+          font-weight: 600;
+          color: #1A1A1A;
+          background: #fff;
+          outline: none;
+          box-sizing: border-box;
+          transition: border-color 0.15s;
+        }
+
+        .topbar-input:focus, .topbar-select:focus, .topbar-textarea:focus {
+          border-color: #1A1A1A;
+        }
+
+        .topbar-select {
+          appearance: none;
+          cursor: pointer;
+        }
+
+        .topbar-textarea {
+          min-height: 72px;
+          resize: vertical;
+          padding-top: 0.55rem;
+          line-height: 1.5;
+        }
+
+        /* Actions */
+        .topbar-actions {
+          display: flex;
+          gap: 0.5rem;
+          justify-content: flex-end;
+          padding-top: 0.25rem;
+        }
+
+        .topbar-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          border: 2px solid #E8E8E0;
+          background: #fff;
+          border-radius: 999px;
+          padding: 0.45rem 1rem;
+          font-family: 'Bricolage Grotesque', sans-serif;
+          font-size: 0.82rem;
+          font-weight: 700;
+          color: #555;
+          cursor: pointer;
+          transition: background 0.15s, border-color 0.15s;
+        }
+
+        .topbar-btn:hover {
+          background: #F5F5EF;
+          border-color: #CCC;
+        }
+
+        .topbar-btn-save {
+          background: #1A1A1A;
+          border-color: #1A1A1A;
+          color: #F5F5EF;
+        }
+
+        .topbar-btn-save:hover {
+          background: #F5C518;
+          border-color: #F5C518;
+          color: #1A1A1A;
+        }
+      `}</style>
+
+      <div className="topbar">
+        <div className="topbar-profile-wrap" ref={menuRef}>
+          {/* Trigger */}
           <button
-            style={styles.profileButton}
-            onClick={() => setIsProfileOpen((prev) => !prev)}
+            className="topbar-profile-btn"
+            onClick={() => setIsProfileOpen((p) => !p)}
             title="Open profile settings"
           >
-            <div style={styles.userInfo}>
-              <div style={styles.avatar}>
-                {user.avatarUrl && !avatarLoadFailed ? (
-                  <img
-                    src={user.avatarUrl}
-                    alt="Profile"
-                    style={styles.avatarImage}
-                    referrerPolicy="no-referrer"
-                    onError={() => setAvatarLoadFailed(true)}
-                  />
-                ) : (
-                  (user.name || user.userId)?.charAt(0).toUpperCase() || 'U'
-                )}
-              </div>
-              <div style={styles.userDetails}>
-                <div style={styles.userName}>{user.name || user.userId}</div>
-                <div style={styles.userEmail}>{user.email || 'user@example.com'}</div>
-              </div>
+            <div className="topbar-avatar">
+              {user.avatarUrl && !avatarLoadFailed ? (
+                <img src={user.avatarUrl} alt="Profile" referrerPolicy="no-referrer" onError={() => setAvatarLoadFailed(true)} />
+              ) : (
+                (user.name || user.userId)?.charAt(0).toUpperCase() || 'U'
+              )}
             </div>
-            <ChevronDown size={16} color="var(--text-muted)" />
+            <span className="topbar-user-name">{user.name || user.userId}</span>
+            <ChevronDown size={15} className={`topbar-chevron${isProfileOpen ? ' open' : ''}`} />
           </button>
 
+          {/* Dropdown panel */}
           {isProfileOpen && (
-            <div style={styles.profilePanel}>
-              <div style={styles.panelHeader}>
-                <div style={styles.userName}>{user.name || user.userId}</div>
-                <div style={styles.userEmail}>{user.email || 'user@example.com'}</div>
-                <div style={styles.roleBadge}>{formatRole(user.userRole)}</div>
+            <div className="topbar-panel">
+              {/* Header */}
+              <div className="topbar-panel-header">
+                <div className="topbar-panel-avatar">
+                  {user.avatarUrl && !avatarLoadFailed ? (
+                    <img src={user.avatarUrl} alt="Profile" referrerPolicy="no-referrer" onError={() => setAvatarLoadFailed(true)} />
+                  ) : (
+                    (user.name || user.userId)?.charAt(0).toUpperCase() || 'U'
+                  )}
+                </div>
+                <div>
+                  <div className="topbar-panel-name">{user.name || user.userId}</div>
+                  <div className="topbar-panel-email">{user.email || 'user@example.com'}</div>
+                  <div className="topbar-role-badge">{formatRole(user.userRole)}</div>
+                </div>
               </div>
 
-              <form style={styles.panelBody} onSubmit={handleSaveProfile}>
-                <div style={styles.fieldWrap}>
-                  <label style={styles.fieldLabel}>Name</label>
-                  <div style={{ position: 'relative' }}>
-                    <UserRound size={15} style={{ position: 'absolute', left: '10px', top: '10px', color: 'var(--text-muted)' }} />
+              {/* Form */}
+              <form className="topbar-form" onSubmit={handleSaveProfile}>
+                {/* Name */}
+                <div className="topbar-field">
+                  <label className="topbar-label">Name</label>
+                  <div className="topbar-input-wrap">
+                    <span className="topbar-input-icon"><UserRound size={14} /></span>
                     <input
-                      style={{ ...styles.input, paddingLeft: '2rem' }}
+                      className="topbar-input"
                       value={formState.name}
                       onChange={(e) => handleFieldChange('name', e.target.value)}
-                      placeholder="Enter your name"
+                      placeholder="Your name"
                     />
                   </div>
                 </div>
 
-                <div style={styles.fieldWrap}>
-                  <label style={styles.fieldLabel}>Gender</label>
-                  <div style={{ position: 'relative' }}>
-                    <User size={15} style={{ position: 'absolute', left: '10px', top: '10px', color: 'var(--text-muted)' }} />
+                {/* Gender */}
+                <div className="topbar-field">
+                  <label className="topbar-label">Gender</label>
+                  <div className="topbar-input-wrap">
+                    <span className="topbar-input-icon"><User size={14} /></span>
                     <select
-                      style={{ ...styles.input, paddingLeft: '2rem' }}
+                      className="topbar-select"
                       value={formState.gender}
                       onChange={(e) => handleFieldChange('gender', e.target.value)}
                     >
@@ -302,25 +414,27 @@ export default function TopBar() {
                   </div>
                 </div>
 
-                <div style={styles.fieldWrap}>
-                  <label style={styles.fieldLabel}>Phone</label>
-                  <div style={{ position: 'relative' }}>
-                    <Phone size={15} style={{ position: 'absolute', left: '10px', top: '10px', color: 'var(--text-muted)' }} />
+                {/* Phone */}
+                <div className="topbar-field">
+                  <label className="topbar-label">Phone</label>
+                  <div className="topbar-input-wrap">
+                    <span className="topbar-input-icon"><Phone size={14} /></span>
                     <input
-                      style={{ ...styles.input, paddingLeft: '2rem' }}
+                      className="topbar-input"
                       value={formState.phone}
                       onChange={(e) => handleFieldChange('phone', e.target.value)}
-                      placeholder="Enter phone number"
+                      placeholder="Phone number"
                     />
                   </div>
                 </div>
 
-                <div style={styles.fieldWrap}>
-                  <label style={styles.fieldLabel}>Bio</label>
-                  <div style={{ position: 'relative' }}>
-                    <FileText size={15} style={{ position: 'absolute', left: '10px', top: '10px', color: 'var(--text-muted)' }} />
+                {/* Bio */}
+                <div className="topbar-field">
+                  <label className="topbar-label">Bio</label>
+                  <div className="topbar-input-wrap">
+                    <span className="topbar-input-icon-top"><FileText size={14} /></span>
                     <textarea
-                      style={{ ...styles.textarea, paddingLeft: '2rem' }}
+                      className="topbar-textarea"
                       value={formState.bio}
                       onChange={(e) => handleFieldChange('bio', e.target.value)}
                       placeholder="Tell us a bit about you"
@@ -328,10 +442,11 @@ export default function TopBar() {
                   </div>
                 </div>
 
-                <div style={styles.panelActions}>
+                {/* Actions */}
+                <div className="topbar-actions">
                   <button
                     type="button"
-                    style={styles.actionBtn}
+                    className="topbar-btn"
                     onClick={() => {
                       setFormState({
                         name: user.name || user.userId || '',
@@ -342,12 +457,10 @@ export default function TopBar() {
                       setIsProfileOpen(false);
                     }}
                   >
-                    <X size={14} />
-                    Cancel
+                    <X size={13} /> Cancel
                   </button>
-                  <button type="submit" style={{ ...styles.actionBtn, ...styles.saveBtn }}>
-                    <Save size={14} />
-                    Save
+                  <button type="submit" className="topbar-btn topbar-btn-save">
+                    <Save size={13} /> Save
                   </button>
                 </div>
               </form>
@@ -355,14 +468,11 @@ export default function TopBar() {
           )}
         </div>
 
-        <button
-          onClick={logout}
-          style={styles.iconButton}
-          title="Logout"
-        >
-          <LogOut size={20} />
+        {/* Logout */}
+        <button className="topbar-logout-btn" onClick={logout} title="Logout">
+          <LogOut size={16} />
         </button>
       </div>
-    </div>
+    </>
   );
 }
